@@ -1,0 +1,91 @@
+// * {
+//     margin: 0;
+//     padding: 0;
+//     box-sizing: border-box;
+// }
+
+html,
+body,
+#root {
+  height: 100%;
+  // 默认情况下，移动浏览器在到达页面（或其他滚动区域）的顶部或底部时，通常会提供“回弹”效果，甚至会刷新页面.
+  // 禁止该行为
+  overscroll-behavior: none;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.react-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  // position: sticky;
+  // top: 0;
+  min-height: 150px;
+  max-height: 200px;
+  background: url(../resources/imgs/header_bg_m.jpg) no-repeat;
+  // background-image: image-set(url(../imgs/header_bg.webp) type("image/webp"),
+  //         url(../imgs/header_bg.jpg) type("image/jpg") 1x);
+  // background-repeat: no-repeat;
+  // background-position: 50%; // defines the starting position of a background image within an element
+  background-size: cover; // defines the dimensions of an element’s background image; Fill container while maintaining
+  color: #fff;
+
+  @media (min-width: 1200px) {
+    background-image: url(../resources/imgs/header_bg.jpg);
+  }
+
+  p {
+    margin: 2px 0;
+  }
+}
+
+.react-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: auto;
+
+  .btn {
+    height: 100px;
+    flex: none; // flex-grow: 0; flex-shrink: 0; flex-basis: auto;
+  }
+}
+
+// 伪元素
+// 隐藏滚动条
+.react-content::-webkit-scrollbar {
+  display: none;
+}
+
+.react-bottom-nav {
+  display: flex;
+  justify-content: space-around;
+  // position: sticky;
+  // bottom: 0;
+  height: 60px;
+  background: url(../resources/imgs/header_bg_m.jpg) no-repeat;
+  background-position: left bottom;
+  background-size: cover; // defines the dimensions of an element’s background image; Fill container while maintaining
+  color: #fff;
+
+  @media (min-width: 1200px) {
+    background-image: url(../resources/imgs/header_bg.jpg);
+  }
+}
+
+.active {
+  font-weight: bold;
+  color: blue;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  margin: 1rem;
+}

@@ -1,0 +1,101 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+
+  .modal-container {
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+    max-height: 90vh;
+    background-color: white;
+    border-radius: 8px;
+    animation: slideIn 0.3s ease-out;
+  }
+
+  /* 响应式设计 */
+  @media (max-width: 640px) {
+    .modal-container {
+      width: 95%;
+      margin: 20px;
+    }
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.3);
+  }
+
+  .modal-content {
+    padding: 1rem;
+    overflow-y: auto;
+  }
+
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 1rem;
+    border-top: 2px solid rgba(0, 0, 0, 0.3);
+
+    button:hover {
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #f3f4f6;
+      color: #374151;
+    }
+  }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  // from {
+  //     opacity: 0;
+  // }
+
+  // to {
+  //     opacity: 1;
+  // }
+  0% {
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 0.25;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+
+  75% {
+    opacity: 0.75;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
