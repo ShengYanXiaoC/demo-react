@@ -16,6 +16,7 @@ class EventEmitter {
   }
 
   // 一次性订阅
+  // 注册只执行一次的监听器的方法. 事件第一次触发时, 监听器执行, 然后自动被移除, 后续再触发同一事件不会再执行.
   once(type, handler) {
     this.on(type, handler, true);
   }
